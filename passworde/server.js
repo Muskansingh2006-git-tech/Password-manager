@@ -4,8 +4,8 @@ const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
 
-const DB_PASSWORD = "";
-const MONGO_URI = `mongodb+srv://vinodsingh_db_user:${encodeURIComponent(DB_PASSWORD)}@cluster0.m4sors2.mongodb.net/passop`;
+const DB_PASSWORD = "Aman@2008";
+const MONGO_URI = `mongodb+srv://vinodsingh9412355_db_user:${encodeURIComponent(DB_PASSWORD)}@cluster0.m4sors2.mongodb.net/passop`;
 
 const app = express();
 app.use(cors());

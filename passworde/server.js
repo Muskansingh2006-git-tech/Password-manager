@@ -1,14 +1,14 @@
 const dns = require("dns");
 dns.setServers(["8.8.8.8", "1.1.1.1"]);
+
+const path = require("path");
 const express = require("express");
 const mongoose = require("mongoose");
-const cors = require("cors");
 
-const DB_PASSWORD = "Aman@2008";
+const DB_PASSWORD = "Pass1234";
 const MONGO_URI = `mongodb+srv://vinodsingh9412355_db_user:${encodeURIComponent(DB_PASSWORD)}@cluster0.m4sors2.mongodb.net/passop`;
 
 const app = express();
-app.use(cors());
 app.use(express.json());
 
 mongoose.connect(MONGO_URI)
@@ -21,22 +21,32 @@ const Password = mongoose.model("Password", new mongoose.Schema({
   third: String,
 }));
 
-app.get("/", async (req, res) => {
+app.get("/api", async (req, res) => {
   res.json(await Password.find());
 });
 
-app.post("/", async (req, res) => {
+app.post("/api", async (req, res) => {
   res.json(await Password.create(req.body));
 });
-app.put("/:id", async (req, res) => {
+
+app.put("/api/:id", async (req, res) => {
   res.json(await Password.findByIdAndUpdate(req.params.id, req.body, { new: true }));
 });
-app.delete("/:id", async (req, res) => {
+
+app.delete("/api/:id", async (req, res) => {
   await Password.findByIdAndDelete(req.params.id);
   res.json({ success: true });
 });
 
+// React ka build (dist folder) yahin se dikhega
+app.use(express.static(path.join(__dirname, "dist")));
+
+app.use((err, req, res, next) => {
+  console.log("Server error:", err.message);
+  res.status(500).json({ error: err.message });
+});
+
 app.listen(5000, (err) => {
   if (err) return console.log("Listen error:", err.message);
-  console.log("Server: http://localhost:5000");
+  console.log("Open: http://localhost:5000");
 });
